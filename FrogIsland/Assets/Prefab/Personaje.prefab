@@ -31,7 +31,9 @@ Transform:
   m_LocalPosition: {x: 0, y: 1.32, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 815210231603955172}
+  - {fileID: 7523648094045474853}
   m_Father: {fileID: 1572186473029770380}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!20 &3356779492602411986
@@ -184,7 +186,7 @@ SphereCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
@@ -237,7 +239,7 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
@@ -523,6 +525,9 @@ GameObject:
   m_Component:
   - component: {fileID: 1572186473029770380}
   - component: {fileID: 6345849572465478620}
+  - component: {fileID: 5261199686921572601}
+  - component: {fileID: 5737466965970345932}
+  - component: {fileID: 692484632056364455}
   m_Layer: 0
   m_Name: Personaje
   m_TagString: Untagged
@@ -545,8 +550,6 @@ Transform:
   m_Children:
   - {fileID: 8953045246403117376}
   - {fileID: 6687013673502842944}
-  - {fileID: 815210231603955172}
-  - {fileID: 7523648094045474853}
   - {fileID: 7547796246816675255}
   - {fileID: 1558821245496335055}
   - {fileID: 1453267636417365976}
@@ -566,10 +569,73 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4a63306258e9d9b449f74c92f85e2c27, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hands
-  _yellowHand: {fileID: 7223247771604189771}
-  _redHand: {fileID: 4392724739802438562}
+  _yellowHand: {fileID: 7925352628485776659}
+  _redHand: {fileID: 8626754930013523962}
   _Target: {fileID: 641067638035005223}
   velocidad: 15
+  velocidadRotacion: 360
+  agarrables:
+    serializedVersion: 2
+    m_Bits: 128
+  radioAgarre: 0.3
+  camara: {fileID: 7547796246816675255}
+  fuerzaSoltar: 3
+--- !u!114 &5261199686921572601
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1672567756453551284}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 29693a29a3729b64c9245e65e199f080, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MainCameraController
+  _mainCamera: {fileID: 103549389240286461}
+  _sensibilidad: 0.1
+  _limiteVertical: 90
+--- !u!54 &5737466965970345932
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1672567756453551284}
+  serializedVersion: 5
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 1
+  m_IsKinematic: 0
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0
+--- !u!114 &692484632056364455
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1672567756453551284}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 92d96ab04bf2c0b49a774edb68a25935, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Player
+  velocidad: 5
+  estadoActual: 0
 --- !u!1 &1743823646001924531
 GameObject:
   m_ObjectHideFlags: 0
@@ -942,6 +1008,7 @@ GameObject:
   - component: {fileID: 5829141460384868211}
   - component: {fileID: 650354454884490707}
   - component: {fileID: 2988117085735165228}
+  - component: {fileID: 8626754930013523962}
   m_Layer: 0
   m_Name: ManoIzquierda
   m_TagString: Untagged
@@ -957,8 +1024,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4392724739802438562}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.5, y: 1, z: 0.5}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -0.5, y: -0.32000005, z: 0.5}
   m_LocalScale: {x: 0.18683, y: 0.18683, z: 0.18683}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -970,7 +1037,7 @@ Transform:
   - {fileID: 9136957418906876463}
   - {fileID: 1737398826125457045}
   - {fileID: 6206382935879401617}
-  m_Father: {fileID: 1572186473029770380}
+  m_Father: {fileID: 7547796246816675255}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &5829141460384868211
 MeshFilter:
@@ -1050,6 +1117,19 @@ SphereCollider:
   serializedVersion: 3
   m_Radius: 1
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &8626754930013523962
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4392724739802438562}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9033cb4226b83914e9004c3a6b85a86b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Hand
+  estadoActual: 0
 --- !u!1 &4441166035470807932
 GameObject:
   m_ObjectHideFlags: 0
@@ -1679,6 +1759,7 @@ GameObject:
   - component: {fileID: 7323715897167433195}
   - component: {fileID: 5510747320284978355}
   - component: {fileID: 4392515719541673110}
+  - component: {fileID: 7925352628485776659}
   m_Layer: 0
   m_Name: ManoDerecha
   m_TagString: Untagged
@@ -1694,8 +1775,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7223247771604189771}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.5, y: 1, z: 0.5}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.5, y: -0.32000005, z: 0.5}
   m_LocalScale: {x: 0.18683, y: 0.18683, z: 0.18683}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -1707,7 +1788,7 @@ Transform:
   - {fileID: 8264867389907206889}
   - {fileID: 8910203098165251313}
   - {fileID: 1124792656826018324}
-  m_Father: {fileID: 1572186473029770380}
+  m_Father: {fileID: 7547796246816675255}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &7323715897167433195
 MeshFilter:
@@ -1787,6 +1868,19 @@ SphereCollider:
   serializedVersion: 3
   m_Radius: 1
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &7925352628485776659
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7223247771604189771}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9033cb4226b83914e9004c3a6b85a86b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Hand
+  estadoActual: 0
 --- !u!1 &7313694267068920993
 GameObject:
   m_ObjectHideFlags: 0
