@@ -16,7 +16,7 @@ public class HandYendo : IHandState
         Vector3 posAnterior = hand.transform.position;
         Vector3 destino = hand.Config.Target.position;
 
-        hand.MoverHacia(destino, hand.RotInicial * Quaternion.Euler(90f, 0f, 0f));
+        hand.MoverHacia(destino, hand.RotInicial * Quaternion.Euler(180f, 0f, 0f));
 
         // Revisa todo el tramo recorrido en este frame
         Collider[] tocados = Physics.OverlapCapsule(posAnterior, hand.transform.position,

@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using System.Collections;
+using UnityEngine.XR;
 
 public class Hands : MonoBehaviour
 {
@@ -49,7 +50,7 @@ public class Hands : MonoBehaviour
                     x.gameObject.activeInHierarchy && y.gameObject.activeInHierarchy)
                     Physics.IgnoreCollision(x, y, ignorar);
     }
-#endregion
+    #endregion
 
     void Awake()
     {

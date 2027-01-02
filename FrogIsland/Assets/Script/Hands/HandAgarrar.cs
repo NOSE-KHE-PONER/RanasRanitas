@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Animations;
 
 public class HandAgarrar : IHandState
 {
@@ -10,6 +11,7 @@ public class HandAgarrar : IHandState
     private Rigidbody rb;
     private bool eraKinematic;
     private RigidbodyInterpolation interpolacion;
+    private float tiempo = 0f;
 
     public HandAgarrar(Hand hand)
     {
@@ -20,7 +22,7 @@ public class HandAgarrar : IHandState
     {
         rb = hand.Tocado.attachedRigidbody;
         objeto = rb != null ? rb.transform : hand.Tocado.transform;
-        rotObjeto = Quaternion.Inverse(hand.transform.rotation) * objeto.rotation;
+        rotObjeto = Quaternion.Euler(0, 180f, 180f);
 
         if (rb != null)
         {
@@ -38,6 +40,10 @@ public class HandAgarrar : IHandState
     public void Update()
     {
         hand.MoverHacia(hand.PosInicial, hand.RotInicial);
+
+        hand.transform.localRotation = Quaternion.Euler(0, 0, 180f);
+        tiempo += Time.deltaTime;
+        hand.Bobbing(tiempo);
     }
 
     public void LateUpdate()
@@ -47,6 +53,7 @@ public class HandAgarrar : IHandState
         objeto.SetPositionAndRotation(
             hand.transform.position,
             hand.transform.rotation * rotObjeto);
+
     }
 
     public void Exit()

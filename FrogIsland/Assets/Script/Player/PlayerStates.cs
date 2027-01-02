@@ -5,7 +5,6 @@ public enum PlayerStates
     Movimiento
 }
 
-// Lo que todo estado tiene que implementar
 public interface IPlayerState
 {
     void Enter();

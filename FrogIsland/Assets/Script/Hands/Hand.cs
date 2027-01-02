@@ -11,8 +11,12 @@ public class Hand : MonoBehaviour
     public Hands Config { get; private set; }
     public Quaternion RotInicial { get; private set; }
     public Vector3 PosInicial => transform.parent.TransformPoint(inicioLocal);
+    public Vector3 InicioLocal => inicioLocal;
     public Collider Tocado { get; set; } // lo que se acaba de tocar
 
+    [Header("Bobbing")]
+    [SerializeField] private float alturaBobbing = 0.05f;
+    [SerializeField] private float duracionBobbing = 4f;
     public void Inicializar(Hands config)
     {
         Config = config;
@@ -21,7 +25,7 @@ public class Hand : MonoBehaviour
 
         estados = new Dictionary<HandStates, IHandState>
         {
-            { HandStates.Quieta, new HandQuieta() },
+            { HandStates.Quieta, new HandQuieta(this) },
             { HandStates.Yendo, new HandYendo(this) },
             { HandStates.Volviendo, new HandVolviendo(this) },
             { HandStates.Agarrar, new HandAgarrar(this) }
@@ -65,5 +69,14 @@ public class Hand : MonoBehaviour
 
         transform.position = Vector3.MoveTowards(
             transform.position, destino, Config.Velocidad * Time.deltaTime);
+    }
+    public void Bobbing(float tiempo)
+    {
+        float t = (1f - Mathf.Cos(tiempo * 2f * Mathf.PI / duracionBobbing)) / 2f;
+
+        transform.localPosition = Vector3.Lerp(
+            inicioLocal,
+            inicioLocal + Vector3.up * alturaBobbing,
+            t);
     }
 }

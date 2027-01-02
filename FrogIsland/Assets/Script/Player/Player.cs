@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-    [RequireComponent(typeof(Rigidbody))]
+[RequireComponent(typeof(Rigidbody))]
 public class Player : MonoBehaviour
 {
 
@@ -22,7 +22,7 @@ public class Player : MonoBehaviour
     void Awake()
     {
         Rb = GetComponent<Rigidbody>();
-        Rb.freezeRotation = true; // para que no se caiga al chocar
+        Rb.freezeRotation = true; 
 
         estados = new Dictionary<PlayerStates, IPlayerState>
         {
